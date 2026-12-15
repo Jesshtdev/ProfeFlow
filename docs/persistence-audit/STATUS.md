@@ -13,7 +13,7 @@ Rama independiente: `fix/persistence-audit-20261215`. La contingencia local tien
 
 ## Protección
 
-Existe respaldo del código anterior y de las definiciones SQL desplegadas en la carpeta privada de respaldos. La extracción del documento remoto quedó parcial cuando falló el conector: NO se considera un respaldo académico íntegro/verificado y no debe restaurarse. No se han modificado datos remotos ni se han vaciado almacenes locales.
+Existe respaldo del código anterior y de las definiciones SQL desplegadas en la carpeta privada de respaldos. La primera extracción mediante el conector quedó parcial y NO debe restaurarse. Posteriormente se recuperó y verificó el documento completo de la revisión393 mediante una lectura autenticada del navegador, junto con sus dos fotografías y la operación pendiente de160 revisiones y160 entregas. Los archivos completos, sus hashes y la comparación están fuera del repositorio, en la carpeta privada `2026-12-15-recuperacion`. No se han modificado datos remotos ni se han vaciado almacenes locales.
 
 La contingencia genera y verifica su copia desde la aplicación autenticada y conserva sus operaciones y borradores por cuenta. Debe utilizarse antes de cualquier despliegue que pueda afectar datos.
 
@@ -21,9 +21,13 @@ La contingencia genera y verifica su copia desde la aplicación autenticada y co
 
 1. Matriz completa por operación, códigos de error y confirmación: inventario AST disponible, completar evidencia y resultados por riesgo.
 2. Medir clonación, validación, índices, bytes y etapas con volúmenes1/30/60/100/300/500/1000/5000 y datos sintéticos semejantes al documento actual.
-3. Optimizar aplicación SQL del delta, preparar recibos persistentes por operación y cargas grandes reanudables sin perder atomicidad. `cloud-save-batch-v2.sql` es un BORRADOR local no desplegado, aún pendiente de pruebas; no incorporarlo a una publicación de contingencia.
+3. Conectar el cliente al protocolo experimental de recibos y fragmentos. `cloud-save-batch-v2.sql` ya pasó las pruebas aisladas descritas en `BATCH-VERIFICATION.md`, pero NO está desplegado ni conectado al cliente. No incorporarlo automáticamente a una publicación de contingencia.
 4. Clasificar errores reales, proteger confirmaciones frente a fallos de limpieza local, revisar simultaneidad entre pestañas/dispositivos y recuperación de cola.
 5. Probar migración compatible y reversión en PostgreSQL aislado, permisos/RLS, respuesta perdida, timeout y conflictos. No afirmar integración de escritura contra Supabase real mientras no exista entorno aislado disponible.
 6. Entregar comparaciones de tamaños/tiempos, matriz final, riesgos y plan de despliegue/reversión.
 7. Después de estabilizar nube: conciliación explícita de los cambios hechos en contingencia; nunca subir el documento local completo a ciegas.
 8. Finalmente, mejoras pendientes del Concentrado, conservando todas las reglas académicas.
+
+## Avance focalizado de lotes
+
+Consultar `BATCH-VERIFICATION.md`: mediciones de1 a5,000 cambios, regresión detectada y corregida en el prototipo, pruebas SQL de atomicidad y recibos persistentes, diagnóstico del cliente y límites pendientes. La recuperación al navegador local quedó preparada pero su activación se interrumpió en el selector de archivo; todavía NO se considera terminada la transferencia ni la aceptación de la contingencia.
