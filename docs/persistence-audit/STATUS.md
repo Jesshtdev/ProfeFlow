@@ -21,7 +21,7 @@ La contingencia genera y verifica su copia desde la aplicación autenticada y co
 
 1. Matriz completa por operación, códigos de error y confirmación: inventario AST disponible, completar evidencia y resultados por riesgo.
 2. Medir clonación, validación, índices, bytes y etapas con volúmenes1/30/60/100/300/500/1000/5000 y datos sintéticos semejantes al documento actual.
-3. Conectar el cliente al protocolo experimental de recibos y fragmentos. `cloud-save-batch-v2.sql` ya pasó las pruebas aisladas descritas en `BATCH-VERIFICATION.md`, pero NO está desplegado ni conectado al cliente. No incorporarlo automáticamente a una publicación de contingencia.
+3. Autorizar el despliegue de la primera entrega: cliente integrado al protocolo de recibos y fragmentos, validado desde la interfaz real con33MB y lotes128/256. Ver `DELIVERY-1.md`. El SQL y el cliente siguen sin publicarse ni instalarse en producción.
 4. Clasificar errores reales, proteger confirmaciones frente a fallos de limpieza local, revisar simultaneidad entre pestañas/dispositivos y recuperación de cola.
 5. Probar migración compatible y reversión en PostgreSQL aislado, permisos/RLS, respuesta perdida, timeout y conflictos. No afirmar integración de escritura contra Supabase real mientras no exista entorno aislado disponible.
 6. Entregar comparaciones de tamaños/tiempos, matriz final, riesgos y plan de despliegue/reversión.
@@ -31,3 +31,5 @@ La contingencia genera y verifica su copia desde la aplicación autenticada y co
 ## Avance focalizado de lotes
 
 Consultar `BATCH-VERIFICATION.md`: mediciones de1 a5,000 cambios, regresión detectada y corregida en el prototipo, pruebas SQL de atomicidad y recibos persistentes, diagnóstico del cliente y límites pendientes. La recuperación al navegador local quedó preparada pero su activación se interrumpió en el selector de archivo; todavía NO se considera terminada la transferencia ni la aceptación de la contingencia.
+
+La docente canceló la carga directa de notas pendientes. Primera entrega cerrada en `DELIVERY-1.md`: importación por fragmentos, recibos verificables, salida segura, navegación/respaldos y persistencia tras recarga. La auditoría restante, recuperación avanzada, sincronización y modo local quedan en la segunda entrega; Concentrado en la tercera. Las pruebas de navegador importan únicamente datos sintéticos.

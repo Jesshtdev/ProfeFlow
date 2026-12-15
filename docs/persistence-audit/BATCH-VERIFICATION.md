@@ -1,5 +1,7 @@
 # Verificación focalizada de guardados por lotes
 
+Informe histórico del bloque SQL del commit40f8a0c. La integración posterior del cliente y la aceptación de la primera entrega están en `DELIVERY-1.md`; sustituyen las indicaciones de «cliente pendiente» de este informe.
+
 Trabajo local en `fix/persistence-audit-20261215`. Ninguna escritura de pruebas en Supabase; ningún despliegue. Datos exclusivamente sintéticos en PostgreSQL aislado (PGlite). Los tiempos siguientes NO representan la latencia de producción.
 
 ## Diagnóstico comprobado
