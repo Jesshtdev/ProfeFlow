@@ -49,4 +49,6 @@ Detener envíos nuevos y conservar los respaldos/diarios. No revocar las RPC mie
 
 ## Segunda entrega conservada
 
+Corrección focalizada posterior: una captura anterior en conflicto se mostraba incorrectamente con «Reintentar guardado», aunque el transporte la había retirado del estado reintentable. El panel distingue ahora captura activa, conflicto y respaldo archivado; ofrece una continuación expresamente confirmada que conserva el delta exacto y consulta la nube, sin aplicar sus notas. Los mensajes se muestran al principio del diálogo. Verificado con160 registros ficticios en `pending-conflict-panel.cjs` y `browser-pending-conflict-panel.cjs`: cancelar, confirmar, exportar el respaldo, recargar y cero escrituras remotas. Esta corrección no cambia el SQL ni introduce conciliación automática de calificaciones.
+
 Auditoría restante, rendimiento exhaustivo, fallos durante la limpieza local de recibos ya confirmados, cola de operaciones independientes, sincronización avanzada, modo local y restauración ampliada. El trabajo de contingencia anterior permanece conservado y no se utiliza para importar las notas reales canceladas por la docente.
